@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Insanul Kamil — Computer Engineering Portfolio</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 2rem 1rem;
+    }
+    .container { max-width: 900px; margin: 0 auto; }
+    header { padding: 3rem 0 2rem; border-bottom: 1px solid var(--border); }
+    h1 { font-size: 2.2rem; margin-bottom: 0.5rem; }
+    .subtitle { color: var(--accent); font-weight: 600; margin-bottom: 1rem; }
+    .bio { color: var(--muted); max-width: 680px; }
+    .links { margin-top: 1.5rem; display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn {
+      display: inline-block;
+      padding: 0.6rem 1.2rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      background: var(--accent);
+      color: #0f172a;
+    }
+    .btn.outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    section { margin-top: 2.5rem; }
+    h2 { font-size: 1.4rem; margin-bottom: 1rem; color: var(--text); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.2rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card h3 { font-size: 1.05rem; margin-bottom: 0.5rem; color: var(--accent); }
+    .card p { color: var(--muted); font-size: 0.9rem; margin-bottom: 1rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1rem; }
+    .tag {
+      font-size: 0.75rem;
+      background: #0f172a;
+      color: var(--text);
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+    .card a {
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .card a:hover { text-decoration: underline; }
+    ul.clean { list-style: none; display: grid; gap: 0.6rem; color: var(--muted); }
+    ul.clean strong { color: var(--text); }
+    footer {
+      margin-top: 3.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.85rem;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Insanul Kamil</h1>
+      <p class="subtitle">Computer Engineering Student @ Universitas Andalas</p>
+      <p class="bio">
+        Fokus pada desain SoC & IC digital, verifikasi RTL, protokol bus (AMBA APB, Wishbone),
+        dan sistem tertanam berbasis edge AI. Tertarik memahami sistem dari level gerbang logika
+        hingga perangkat keras nyata.
+      </p>
+      <div class="links">
+        <a class="btn" href="https://github.com/insnl-kml" target="_blank">GitHub Profile</a>
+        <a class="btn outline" href="mailto:insanulkamil004@gmail.com">Email Saya</a>
+      </div>
+    </header>
+
+    <section>
+      <h2>Featured Projects</h2>
+      <div class="grid">
+        <div class="card">
+          <div>
+            <h3>ARM AMBA APB Watchdog Porting</h3>
+            <p>
+              Porting, simulasi, dan verifikasi periferal Watchdog (Secure & S32K) dari Cortex-M3
+              ke ARM CoreLink SSE-200 (Cortex-M33) pada papan FPGA Kria KV260.
+            </p>
+            <div class="tags">
+              <span class="tag">Verilog</span>
+              <span class="tag">Vivado</span>
+              <span class="tag">OpenOCD</span>
+              <span class="tag">Cortex-M33</span>
+            </div>
+          </div>
+          <a href="https://github.com/insnl-kml/sse200-watchdog-kv260" target="_blank">Lihat Repositori →</a>
+        </div>
+
+        <div class="card">
+          <div>
+            <h3>YOLOv8 Hand-Sign Lock System</h3>
+            <p>
+              Sistem autentikasi kata sandi berbasis gestur tangan (angka 0–9) real-time
+              menggunakan Raspberry Pi 4, webcam, servo lock, dan antarmuka web.
+            </p>
+            <div class="tags">
+              <span class="tag">Python</span>
+              <span class="tag">YOLOv8</span>
+              <span class="tag">OpenCV</span>
+              <span class="tag">Raspberry Pi 4</span>
+            </div>
+          </div>
+          <a href="https://github.com/insnl-kml/yolov8-hand-sign-lock" target="_blank">Lihat Repositori →</a>
+        </div>
+
+        <div class="card">
+          <div>
+            <h3>LoRa Landslide Early-Warning System</h3>
+            <p>
+              Prototipe peringatan dini tanah longsor berbasis jaringan LoRa dengan TTGO LoRa32,
+              sensor lingkungan, tenaga surya, dan receiver Orange Pi Zero 3.
+            </p>
+            <div class="tags">
+              <span class="tag">LoRa</span>
+              <span class="tag">ESP32</span>
+              <span class="tag">Solar Power</span>
+            </div>
+          </div>
+          <a href="https://github.com/insnl-kml/lora-landslide-ews" target="_blank">Lihat Repositori →</a>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Tech Stack</h2>
+      <ul class="clean">
+        <li><strong>HDL & Verification:</strong> Verilog HDL, Vivado, QuestaSim, ModelSim, OpenOCD</li>
+        <li><strong>Embedded & Hardware:</strong> ARM Cortex-M3/M33 (SSE-200), Kria KV260 FPGA, ESP32, Raspberry Pi 4, Arduino Uno, LoRa</li>
+        <li><strong>Programming:</strong> C, C++, Python, Assembly (8085 / MARIE)</li>
+        <li><strong>AI / Computer Vision:</strong> OpenCV, MediaPipe, YOLOv8</li>
+        <li><strong>Security & Database:</strong> Kali Linux, DVWA, Git, SQL / NoSQL</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Achievements</h2>
+      <ul class="clean">
+        <li><strong>Top 60 Proposals (1,026 teams)</strong> — Seno Hackathon, ITS (Nov 2026)</li>
+        <li><strong>Participant / Proposal</strong> — DEEPX Hackathon, Universitas Padjadjaran (Oct 2026)</li>
+      </ul>
+    </section>
+
+    <footer>
+      © 2026 Insanul Kamil • Built with GitHub Pages
+    </footer>
+  </div>
+</body>
+</html>
